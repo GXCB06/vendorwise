@@ -65,6 +65,21 @@ Rules for this round:
   - Below it is a checklist: done steps fold into one line, and the current step shows what it is, the next step, what is needed, who can do it, and the CTA. Upcoming steps are listed below.
   - The original ISO note is kept.
 
+## Changes after friend feedback (13 Dec 2026)
+
+- **Risk map colours now agree.** Before, the event list coloured each event by its risk score, while the pins, risk zones and the detail card used the event's severity field. So "Severe flooding" was red in the list but orange on the map. Now every place on the map uses the same risk level (from the score, thresholds 40/60/80), the same one Overview and Impact assessment use. If an event has no assessment yet, it falls back to its severity. Code: patch `LV` in the map component (`gb`).
+- **"How it reaches us" no longer overlaps when the sidebar is open.** The Impact layout now reacts to the space it actually has, using CSS container queries, instead of the screen width:
+  - The diagram tightens when its box is 600–740 px wide and stacks into a list below 600 px.
+  - The event list on the left hides (and the "Disruption" picker shows) when the page area is under 1000 px.
+  - The summary card and business cards adapt the same way.
+- **Phone pass** (for judges opening it from a QR code):
+  - The Vendorwise mark shows in the top bar.
+  - Overview cards no longer spill past the screen edge.
+  - The tab row fades at the edge to show that it scrolls.
+  - On the risk map, the layer pills and legend are smaller so the map stays visible.
+  - Impact business cards are shown 2×2.
+  - The section badge sits above the title, so Thai titles don't get squeezed.
+
 ## How to rebuild after a change
 
 ```

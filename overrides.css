@@ -876,3 +876,77 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
 .vw-ia-bk-it.linked:hover,.vw-ia-bk-it.linked:focus-visible,.vw-ia-bk-it.on{transform:translateY(-2px);box-shadow:0 0 0 2px #ef4444,0 12px 22px -14px rgba(0,0,0,.5)}
 @media (max-width:900px){.vw-ia-bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.vw-ia-bk{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Feedback 13 Dec: diagram responds to its own width (sidebar open or closed) ===== */
+.vw-ia-pathbox{container:fxbox / inline-size}
+@container fxbox (min-width:600px) and (max-width:740px){
+ .vw-ia-fx{column-gap:26px;grid-template-columns:minmax(96px,.7fr) minmax(0,1fr) minmax(0,1fr) minmax(92px,.5fr)}
+}
+@container fxbox (max-width:599.98px){
+ .vw-ia-sub small{display:none}
+ .vw-ia-fx{--fx-wires:0;grid-template-columns:minmax(0,1fr);row-gap:8px}
+ .vw-ia-fxw{display:none}
+ .vw-ia-fxcap{margin-top:8px}
+ .vw-ia-fxcap:nth-of-type(1){order:1}.vw-ia-fxcol:nth-of-type(5){order:2}
+ .vw-ia-fxcap:nth-of-type(2){order:3}.vw-ia-fxcol:nth-of-type(6){order:4}
+ .vw-ia-fxcap:nth-of-type(3){order:5}.vw-ia-fxcol:nth-of-type(7){order:6}
+ .vw-ia-fxcap:nth-of-type(4){order:7}.vw-ia-fxcol:nth-of-type(8){order:8}
+ .vw-ia-fn-tip{position:static;width:auto;opacity:1;visibility:visible;transform:none;padding:4px 0 0 22px;border:0;box-shadow:none;background:none;font-size:12px}
+ .vw-ia-fn-tip b{display:none}
+ .vw-ia-fn.us{flex-direction:row;justify-content:center;gap:8px}
+ .vw-ia-fn.us .vw-ia-fn-tip{display:none}
+ .vw-ia-fx.focus .vw-ia-fn.off{opacity:1}
+}
+
+/* ===== Feedback 13 Dec: phone pass (judges open it from a QR code) ===== */
+.vw-mbrand{display:none}
+.vw-grid > *,.vw-stack > *,.vw-card{min-width:0}
+@media (max-width:640px){
+ /* header: product mark visible, search shrinks */
+ .vw-mbrand{display:flex;align-items:center;flex-shrink:0;margin-right:2px}
+ header [data-slot=separator]{display:none}
+ /* overview tabs: hint that the row scrolls */
+ .vw-tabs [role=tablist]{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ /* risk map: shorter map, small controls that leave the map visible */
+ .vw-rd-title{padding:12px 14px 10px}
+ .vw-gb{height:58svh;min-height:340px;max-height:560px}
+ .vw-rd-tools > div:first-child{top:10px;left:10px;right:10px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:6px!important}
+ .vw-rd-tools button{height:30px!important;padding:0 4px 0 10px!important;font-size:11.5px!important;gap:6px!important}
+ .vw-rd-tools button > span:first-child{width:20px!important;height:20px!important;box-shadow:none}
+ .vw-rd-tools > div:last-child{top:auto;bottom:10px;left:10px;right:auto;padding:4px 10px;gap:8px!important;font-size:11px!important}
+ .vw-rd-zoom{right:10px!important;bottom:10px}
+ .vw-rd-zoom button{width:34px!important;height:34px!important}
+ /* impact: tidy hero meta, 2×2 business cards, less nested padding */
+ .vw-ia-head div.flex-wrap.text-xs > span:nth-child(3){display:none}
+ .vw-ia-bk{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ .vw-ia-bk-it{padding:11px 12px;gap:4px}
+ .vw-ia-bk-l{font-size:11.5px;align-items:flex-start}
+ .vw-ia-bk-l svg{margin-top:1px;flex-shrink:0}
+ .vw-ia-bk-v{font-size:15px}
+ .vw-ia-pathbox{padding:12px;border-radius:16px}
+}
+@media (max-width:340px){.vw-ia-bk{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== Feedback 13 Dec: Impact layout follows the space it really has (sidebar open or closed) ===== */
+#main > div:has(.vw-ia){container:vwpage / inline-size}
+.vw-ia-bsw3{container:vwbiz / inline-size}
+@container vwpage (max-width:1000px){
+ .vw-ia{grid-template-columns:minmax(0,1fr)}
+ .vw-ia-list{display:none}
+ .vw-ia-pickw{display:block!important}
+}
+@container vwpage (max-width:780px){
+ .vw-ia-head{grid-template-columns:1fr}
+ .vw-ia-actions{grid-column:1/-1;justify-content:flex-start}
+ .vw-ia-two{grid-template-columns:1fr}
+ .vw-ia-big{justify-self:start;min-width:0;display:flex;gap:10px;align-items:baseline;padding:10px 16px}
+ .vw-ia-big b{font-size:30px}
+ .vw-ia-big span{margin:0}
+}
+@container vwbiz (max-width:620px){.vw-ia-bk{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container vwbiz (max-width:300px){.vw-ia-bk{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:640px){
+ .vw-ia-ch-h{flex-wrap:wrap;row-gap:6px}
+ .vw-ia-ch-h > div{flex:1 1 100%;min-width:0}
+ .vw-ia-ch-h > [data-slot=badge]{order:-1}
+}

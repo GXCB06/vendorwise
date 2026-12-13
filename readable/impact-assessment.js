@@ -202,7 +202,7 @@ function p$() {
     children: [
       (0, V.jsx)(uv, { title: t(`ia_title`), sub: t(`ia_sub`) }),
       (0, V.jsx)(`div`, {
-        className: `lg:hidden mb-3`,
+        className: `lg:hidden mb-3 vw-ia-pickw`,
         children: (0, V.jsx)(vv, {
           label: t(`ia_pick`),
           value: f,
