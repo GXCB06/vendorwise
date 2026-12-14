@@ -256,5 +256,29 @@
   "find": "(0,V.jsx)(wv,{className:`vw-tabs`,value:f,onChange:p,items:[[`today`,t(`ov_tab_today`),v.length],[`materials`,t(`ov_tab_materials`)],[`plans`,t(`ov_tab_plans`)],[`activity`,t(`ov_tab_activity`)]]})",
   "replace": "(0,V.jsx)(wv,{className:`vw-tabs`,value:f,onChange:p,items:[[`today`,t(`ov_tab_today`),v.length],[`materials`,t(`ov_tab_materials`)],[`plans`,t(`ov_tab_plans`)],[`activity`,t(`ov_tab_activity`)]]}),(0,V.jsx)(window.__vwSW||(window.__vwSW=function(P0){let[o0,s0]=(0,b.useState)(!1),c0=P0.items.find(z=>z[0]===P0.value)||P0.items[0];(0,b.useEffect)(()=>{if(!o0)return;let k0=e0=>{e0.key===`Escape`&&s0(!1)};document.addEventListener(`keydown`,k0);return()=>document.removeEventListener(`keydown`,k0)},[o0]);return(0,V.jsxs)(`div`,{className:`vw-sw`,children:[(0,V.jsxs)(`button`,{type:`button`,className:`vw-sw-btn`,\"data-k\":c0[0],\"aria-haspopup\":`dialog`,\"aria-expanded\":o0,onClick:()=>s0(!0),children:[(0,V.jsx)(`i`,{className:`vw-sw-ic`,\"aria-hidden\":!0}),(0,V.jsx)(`span`,{className:`vw-sw-l`,children:c0[1]}),c0[2]>0&&(0,V.jsx)(`span`,{className:`vw-sw-n`,children:c0[2]}),(0,V.jsx)(`span`,{className:`vw-sw-c`,\"aria-hidden\":!0})]}),o0&&(0,V.jsx)(`button`,{type:`button`,className:`vw-sw-scrim`,\"aria-label\":P0.close,onClick:()=>s0(!1)}),o0&&(0,V.jsxs)(`div`,{className:`vw-sw-sheet`,role:`dialog`,\"aria-label\":P0.title,children:[(0,V.jsx)(`span`,{className:`vw-sw-grab`,\"aria-hidden\":!0}),P0.items.map(z=>(0,V.jsxs)(`button`,{type:`button`,className:`vw-sw-it`+(z[0]===P0.value?` on`:``),\"data-k\":z[0],\"aria-current\":z[0]===P0.value?`true`:void 0,onClick:()=>{P0.onChange(z[0]);s0(!1)},children:[(0,V.jsx)(`i`,{className:`vw-sw-ic`,\"aria-hidden\":!0}),(0,V.jsx)(`span`,{className:`vw-sw-l`,children:z[1]}),z[2]>0&&(0,V.jsx)(`span`,{className:`vw-sw-n`,children:z[2]})]},z[0]))]})]})}),{value:f,onChange:p,title:n(`Sections`,`ส่วนของหน้า`),close:n(`Close`,`ปิด`),items:[[`today`,t(`ov_tab_today`),v.length],[`materials`,t(`ov_tab_materials`)],[`plans`,t(`ov_tab_plans`)],[`activity`,t(`ov_tab_activity`)]]})",
   "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "ue=e=>{cancelAnimationFrame(window.__vwFly);A.current={x:e.clientX,y:e.clientY,px:S[0],py:S[1],moved:!1}}",
+  "replace": "ue=e=>{cancelAnimationFrame(window.__vwFly);let P0=window.__vwPt||(window.__vwPt=new Map);e.isPrimary&&P0.clear();P0.set(e.pointerId,[e.clientX,e.clientY]);if(P0.size===2){let[a0,b0]=[...P0.values()],r0=e.currentTarget.getBoundingClientRect();A.current={pinch:{d0:Math.hypot(a0[0]-b0[0],a0[1]-b0[1])||1,k0:y,s0:S,last:S,m0:[(a0[0]+b0[0])/2-r0.left,(a0[1]+b0[1])/2-r0.top]},moved:!0};j.current=!0;return}A.current={x:e.clientX,y:e.clientY,px:S[0],py:S[1],moved:!1}}",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "B=e=>{let t=A.current;if(!t)return;",
+  "replace": "B=e=>{let P0=window.__vwPt;P0&&P0.has(e.pointerId)&&P0.set(e.pointerId,[e.clientX,e.clientY]);let t=A.current;if(!t)return;if(t.pinch){if(!P0||P0.size<2)return;let[a0,b0]=[...P0.values()],r0=e.currentTarget.getBoundingClientRect(),p0=t.pinch,k=Math.min(6,Math.max(1,p0.k0*Math.hypot(a0[0]-b0[0],a0[1]-b0[1])/p0.d0)),m=[(a0[0]+b0[0])/2-r0.left,(a0[1]+b0[1])/2-r0.top],s1=[m[0]-(p0.m0[0]-p0.s0[0])/p0.k0*k,m[1]-(p0.m0[1]-p0.s0[1])/p0.k0*k];p0.last=s1;x(k);C(s1);return}",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "de=()=>{setTimeout(()=>A.current=null,0)}",
+  "replace": "de=e=>{let P0=window.__vwPt;P0&&e&&P0.delete(e.pointerId);let t=A.current;if(t&&t.pinch&&P0&&P0.size===1){let[r1]=[...P0.values()],s1=t.pinch.last;A.current={x:r1[0],y:r1[1],px:s1[0],py:s1[1],moved:!0};return}setTimeout(()=>A.current=null,0)}",
+  "count": 1
+ },
+ {
+  "menu": "Global",
+  "find": "(0,V.jsx)(`span`,{className:`vw-mbrand`",
+  "replace": "(window.__vwDrag||(window.__vwDrag=1,(()=>{let st=null,blk=0,SEL=`.vw-rd-list,.vw-sw-sheet,.vw-rd-detail`;let isOpen=s=>!s.classList.contains(`vw-rd-list`)||s.classList.contains(`open`);document.addEventListener(`pointerdown`,e=>{if(window.innerWidth>640||!e.target.closest)return;let s=e.target.closest(SEL);if(!s)return;let r=s.getBoundingClientRect();if(!(e.target.closest(`.vw-rd-grab,.vw-sw-grab`)||e.clientY-r.top<30))return;st={s:s,y0:e.clientY,dy:0,t0:performance.now(),id:e.pointerId,m:0}},!0);document.addEventListener(`pointermove`,e=>{if(!st||e.pointerId!==st.id)return;st.dy=e.clientY-st.y0;if(Math.abs(st.dy)>6)st.m=1;if(!st.m)return;let s=st.s,dy=isOpen(s)?Math.max(0,st.dy):Math.max(-60,Math.min(0,st.dy))*.5;s.style.transition=`none`;s.style.transform=`translateY(${dy}px)`},{passive:!0});let end=e=>{if(!st||e.pointerId!==st.id)return;let s=st.s,dy=st.dy,v=dy/Math.max(1,performance.now()-st.t0),op=isOpen(s),moved=st.m;st=null;if(!moved)return;blk=1;setTimeout(()=>blk=0,400);let close=op&&e.type===`pointerup`&&(dy>90||dy>30&&v>.45),open=!op&&e.type===`pointerup`&&dy<-24;s.style.transition=`transform .22s cubic-bezier(.2,.8,.2,1)`;s.style.transform=``;setTimeout(()=>{s.style.transition=``},240);if(close){if(s.classList.contains(`vw-rd-list`))s.querySelector(`.vw-rd-grab`)?.click();else if(s.classList.contains(`vw-rd-detail`))s.querySelector(`button`)?.click();else document.querySelector(`.vw-sw-scrim`)?.click()}else if(open)s.querySelector(`.vw-rd-grab`)?.click()};document.addEventListener(`pointerup`,end,!0);document.addEventListener(`pointercancel`,end,!0);document.addEventListener(`click`,e=>{if(blk&&e.isTrusted){blk=0;e.stopPropagation();e.preventDefault()}},!0)})()),null),(0,V.jsx)(`span`,{className:`vw-mbrand`",
+  "count": 1
  }
 ]

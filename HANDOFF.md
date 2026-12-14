@@ -139,6 +139,19 @@ All of these only apply at 640 px wide or less.
 - **Other tabs:** the remaining tabs on phones (Action center, Team, Reports, Risk monitoring) sit two per row.
 - **Tablets and desktop:** unchanged.
 
+## Touch gestures on phones (14 Dec 2026)
+
+- **Pinch to zoom on the risk map:**
+  - Two fingers zoom around the point between them, within the same 1×–6× range as the + / − buttons.
+  - Lifting one finger carries on as a one-finger pan.
+  - One finger still pans. On phones that screen no longer scrolls, so one-finger panning doesn't fight the page.
+  - Code: `ue` / `B` / `de` in `gb`, with the active pointers kept in `window.__vwPt`.
+- **Draggable sheets:**
+  - Drag the top of any bottom sheet down to close it: the risk-map list, the selected event or supplier details, and the Overview and Impact pickers.
+  - Drag the list's handle up to open it. A short drag snaps back.
+  - Taps still work as before.
+  - Code: one listener set, installed once from the top bar (`window.__vwDrag`). It only runs at 640 px wide or less.
+
 ## How to rebuild after a change
 
 ```
