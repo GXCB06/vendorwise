@@ -202,5 +202,17 @@
   "find": "(0,V.jsx)(Ote,{orientation:`vertical`,className:`mr-1 data-[orientation=vertical]:h-4`}),t]",
   "replace": "(0,V.jsx)(Ote,{orientation:`vertical`,className:`mr-1 data-[orientation=vertical]:h-4`}),(0,V.jsx)(`span`,{className:`vw-mbrand`,role:`img`,\"aria-label\":`Vendorwise`,children:(0,V.jsx)(Ly,{height:22})}),t]",
   "count": 1
+ },
+ {
+  "menu": "Reports",
+  "find": "(0,V.jsx)(LZ,{dataKey:`name`,tick:l,tickLine:!1,axisLine:{stroke:c.axisLine},interval:0})",
+  "replace": "(0,V.jsx)(LZ,{dataKey:`name`,tick:l,tickLine:!1,axisLine:{stroke:c.axisLine},interval:0,...(window.innerWidth<640?{angle:-38,textAnchor:`end`,height:64}:{})})",
+  "count": 1
+ },
+ {
+  "menu": "Supplier profile",
+  "find": "(0,V.jsx)(LZ,{dataKey:`label`,ticks:D,interval:0,",
+  "replace": "(0,V.jsx)(LZ,{dataKey:`label`,ticks:window.innerWidth<640?D.filter((z,k)=>z===C||k===D.length-1||k===D.length-3||k<D.length-6&&k%3===0):D,interval:0,",
+  "count": 1
  }
 ]

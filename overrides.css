@@ -950,3 +950,81 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  .vw-ia-ch-h > div{flex:1 1 100%;min-width:0}
  .vw-ia-ch-h > [data-slot=badge]{order:-1}
 }
+
+/* ===== Mobile pass 2 (14 Dec): every page at phone width ===== */
+@media (max-width:640px){
+ /* header: search folds into an icon and opens over the bar when tapped */
+ header > [data-slot=popover-anchor]{flex:0 0 36px;max-width:36px;margin-left:auto}
+ header > [data-slot=popover-anchor] input{padding:0;color:transparent;caret-color:transparent;cursor:pointer;background:transparent;border-color:transparent;box-shadow:none}
+ header > [data-slot=popover-anchor] input::placeholder{color:transparent}
+ header > [data-slot=popover-anchor] > svg{left:10px!important;width:17px;height:17px;pointer-events:none}
+ header > [data-slot=popover-anchor]:focus-within{position:absolute;left:8px;right:8px;top:9px;max-width:none;z-index:40;background:var(--background)}
+ header > [data-slot=popover-anchor]:focus-within input{padding:0 12px 0 34px;color:inherit;caret-color:auto;cursor:text;background:var(--background);border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}
+ header > [data-slot=popover-anchor]:focus-within input::placeholder{color:var(--muted-foreground)}
+ header > [data-slot=popover-anchor] + div{margin-left:0!important}
+
+ /* tabs and filter pills never push past the screen; they scroll sideways */
+ #main [data-slot=tabs-list],#main [data-slot=toggle-group]{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+ #main [data-slot=tabs-list]::-webkit-scrollbar,#main [data-slot=toggle-group]::-webkit-scrollbar{display:none}
+ #main [data-slot=toggle-group] > *{flex:none}
+ #main [data-slot=tabs]{max-width:100%}
+
+ /* card headers that hold a filter or sort control: control goes under the title */
+ #main [data-slot=card-header]:has(> [data-slot=card-action] :is([data-slot=toggle-group],[role=combobox])){grid-template-columns:minmax(0,1fr)!important;row-gap:10px}
+ #main [data-slot=card-header] > [data-slot=card-action]:has(:is([data-slot=toggle-group],[role=combobox])){grid-column:1!important;grid-row:auto!important;justify-self:start!important;max-width:100%;min-width:0}
+
+ /* risk monitoring: supplier name on its own line, the 4 scores underneath */
+ #main [class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"]{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr) 28px!important;height:auto!important;row-gap:6px;padding-top:8px;padding-bottom:8px}
+ #main li[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"] > span:first-child{grid-column:1 / 6;grid-row:1}
+ #main li[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"] > :last-child{grid-column:6;grid-row:1}
+ #main li[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"] > span:not(:first-child){text-align:left}
+ #main div[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"] > :first-child{display:none}
+ #main div[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"] > button{text-align:left}
+ #main div[class*="grid-cols-[minmax(0,1fr)_46px_54px_54px_54px"]{padding-top:4px;padding-bottom:4px}
+
+ /* alerts from suppliers: badges drop under the text so titles are readable */
+ #main li > button[class*="grid-cols-[auto_minmax(0,1fr)_a"]{grid-template-columns:auto minmax(0,1fr)!important;row-gap:6px}
+ #main li > button[class*="grid-cols-[auto_minmax(0,1fr)_a"] > :first-child{grid-row:1 / 3}
+ #main li > button[class*="grid-cols-[auto_minmax(0,1fr)_a"] > :last-child{grid-column:2;justify-self:start}
+
+ /* action center: plan names wrap instead of being cut */
+ #main [data-plan] .font-medium.truncate,#main [data-plan] .tabular.truncate{white-space:normal}
+
+ /* overview › materials table: one card per material */
+ #main table:has(thead th:nth-child(4):last-child) thead{display:none}
+ #main table:has(thead th:nth-child(4):last-child) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding:11px 8px}
+ #main table:has(thead th:nth-child(4):last-child) td{padding:0!important;white-space:normal!important}
+ #main table:has(thead th:nth-child(4):last-child) td:nth-child(1){grid-column:1;grid-row:1;font-weight:500}
+ #main table:has(thead th:nth-child(4):last-child) td:nth-child(3){grid-column:2;grid-row:1 / 4;align-self:center}
+ #main table:has(thead th:nth-child(4):last-child) td:nth-child(2),#main table:has(thead th:nth-child(4):last-child) td:nth-child(4){grid-column:1;font-size:12.5px;color:var(--muted-foreground)}
+
+ /* team › members table: one card per person */
+ #main table:has(thead th:nth-child(5):last-child) thead{display:none}
+ #main table:has(thead th:nth-child(5):last-child) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:8px;padding:12px 6px}
+ #main table:has(thead th:nth-child(5):last-child) td{padding:0!important;white-space:normal!important;min-width:0}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(1){grid-column:1;grid-row:1}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(5){grid-column:2;grid-row:1;align-self:start}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(2){grid-column:1 / -1;grid-row:2}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(2) [role=combobox]{width:100%}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(3){grid-column:1;grid-row:3}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(4){grid-column:2;grid-row:3;font-size:12.5px;color:var(--muted-foreground);align-self:center}
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(5):empty{display:none}
+
+ /* team › role matrix: permission names stay in view while the roles scroll */
+ #main table:has(thead th:nth-child(6)) :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--border);min-width:150px;max-width:160px;white-space:normal}
+}
+@media (max-width:640px){
+ #main table:has(thead th:nth-child(5):last-child) td:nth-child(4){display:block!important}
+ #main button[data-plan]{grid-template-columns:minmax(0,1fr)!important;row-gap:10px}
+ #main button[data-plan] > :last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important;width:100%}
+}
+@media (max-width:640px){
+ /* supplier profile and other dialogs */
+ [data-slot=dialog-content] dl.grid-cols-3{gap:8px}
+ [data-slot=dialog-content] dl.grid-cols-3 > div{padding:9px 10px}
+ [data-slot=dialog-content] dl.grid-cols-3 dt{font-size:11px;line-height:1.3}
+ [data-slot=dialog-content] dl.grid-cols-3 dd{font-size:16px;white-space:nowrap}
+ [data-slot=dialog-content] li > .flex.justify-between:has(> [data-slot=badge]){flex-wrap:wrap;row-gap:6px}
+ [data-slot=dialog-content] li > .flex.justify-between:has(> [data-slot=badge]) > span:first-child{flex:1 1 100%}
+}
+@media (max-width:640px){[data-slot=dialog-content] .h-44.-ml-3{padding-right:14px}}

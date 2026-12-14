@@ -80,6 +80,24 @@ Rules for this round:
   - Impact business cards are shown 2×2.
   - The section badge sits above the title, so Thai titles don't get squeezed.
 
+## Phone pass 2 (14 Dec 2026): every page at 360–390 px
+
+Checked every page and tab, plus the dialogs (plan decision, supplier profile, new message, invite member, notifications, menu), in English and Thai. All of these changes only apply at 640 px wide or less, so the desktop layout does not change.
+
+- **Header:** the search folds into a magnifier icon. Tapping it opens the full search over the top bar, with the same results list.
+- **Tabs and filter pills:** they scroll sideways instead of running off the screen (Action center, Messages, Team, Reports).
+- **Card headers with a filter or sort control:** the control moves under the title (Sent messages, Risk score by supplier).
+- **Risk monitoring table:** the supplier name gets its own line and the 4 scores sit underneath. Before, the names were squeezed to nothing.
+- **Alerts from suppliers:** the badges drop under the text so titles can be read.
+- **Action center:** plan names wrap instead of being cut, and the status and button sit on one row below.
+- **Overview › Materials table and Team › Members table:** each row becomes a small card, so no column is hidden off to the side.
+- **Team › role matrix:** the permission column stays fixed while the roles scroll.
+- **Reports › Disruptions by category:** the category labels are slanted so they no longer overlap.
+- **Supplier profile:**
+  - The chart shows fewer week labels (W1, W4, W7, W10, Now, +14d, +30d).
+  - The three key figures fit on one line each.
+  - Delivery status badges sit under each delivery.
+
 ## How to rebuild after a change
 
 ```
