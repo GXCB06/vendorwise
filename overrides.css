@@ -1121,3 +1121,31 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  .vw-ia-fn.vw-ia-link:not(.hot):not(.us)::after{transform:rotate(-45deg);top:17px}
  .vw-ia-fn.vw-ia-link.cur:not(.hot):not(.us)::after{transform:rotate(-45deg);top:17px}
 }
+
+/* ===== Phones (14 Dec): pickers you can see and tap ===== */
+@media (max-width:640px){
+ /* Impact: the disruption list becomes a swipeable row of cards (replaces the drop-down) */
+ .vw-ia-pickw{display:none!important}
+ .vw-ia-list{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;border:0!important;background:none!important;border-radius:0!important;margin:0 -16px}
+ .vw-ia-lh{padding:0 16px 8px!important;border:0!important;font-size:12px}
+ .vw-ia-list ul{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 10px!important;scrollbar-width:none;position:static!important}
+ .vw-ia-list ul::-webkit-scrollbar{display:none}
+ .vw-ia-hl{display:none!important}
+ .vw-ia-list li{flex:0 0 auto;scroll-snap-align:start;display:flex}
+ .vw-ia-it{width:212px!important;align-items:flex-start!important;padding:11px 12px 11px 14px!important;border:1px solid var(--border)!important;background:var(--card)!important;border-radius:14px!important;position:relative;overflow:hidden}
+ .vw-ia-it .vw-ia-bar{position:absolute;left:0;top:0;bottom:0;width:4px!important;height:auto!important;border-radius:0!important}
+ .vw-ia-it .vw-ia-t{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+ .vw-ia-it .vw-ia-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:3px}
+ .vw-ia-it.on{border-color:var(--foreground)!important;box-shadow:inset 0 0 0 1px var(--foreground)!important;background:var(--card)!important}
+
+ /* tabs: every tab visible at once, two per row, no sideways scrolling */
+ #main [data-slot=tabs-list]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:100%!important;height:auto!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+ #main [data-slot=tabs-list] > [role=tab]{height:36px!important;min-width:0;padding:0 8px}
+ #main [data-slot=tabs-list] > [role=tab]:last-child:nth-child(odd){grid-column:1 / -1}
+ #main [data-slot=tabs]{width:100%}
+}
+@media (max-width:640px){
+ .vw-ia-it.on{background:var(--foreground)!important;color:var(--background)!important;border-color:var(--foreground)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)!important}
+ .vw-ia-it.on .vw-ia-t,.vw-ia-it.on .vw-ia-k{color:var(--background)!important}
+ .vw-ia-it.on .vw-ia-s{color:color-mix(in oklab,var(--background) 70%,transparent)!important}
+}

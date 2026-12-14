@@ -126,6 +126,14 @@ All of these only apply at 640 px wide or less.
   - Other material boxes show the name and status; tapping one opens its reason (chevron).
   - Supplier boxes show a › and open the supplier profile, as before.
 
+## Phone pickers (14 Dec 2026)
+
+- **Impact assessment, picking a disruption:** the drop-down is replaced on phones by a swipeable row of cards. It is the same list as the desktop sidebar.
+  - Each card shows the severity bar, the title (2 lines), the place, the time and the score. The selected card is black.
+  - Picking a card scrolls it into view (`useEffect` on `f` in `p$`).
+  - Tablets keep the drop-down.
+- **Tabs on phones (Overview, Action center, Team, Reports, Risk monitoring):** tabs sit in a grid with two per row, so every tab is visible and nothing scrolls sideways. When there is an odd number of tabs, the last one spans the full width.
+
 ## How to rebuild after a change
 
 ```
