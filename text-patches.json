@@ -218,13 +218,37 @@
  {
   "menu": "Risk map",
   "find": "onClick:()=>u({kind:`event`,id:e.id})",
-  "replace": "onClick:()=>{u({kind:`event`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
+  "replace": "onClick:()=>{setLX(!1);u({kind:`event`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
   "count": 1
  },
  {
   "menu": "Risk map",
   "find": "onClick:()=>u({kind:`supplier`,id:e.id})",
-  "replace": "onClick:()=>{u({kind:`supplier`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
+  "replace": "onClick:()=>{setLX(!1);u({kind:`supplier`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
   "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "[RG,setRG]=(0,b.useState)(0),",
+  "replace": "[RG,setRG]=(0,b.useState)(0),[LX,setLX]=(0,b.useState)(!1),",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "(0,V.jsxs)(O0,{className:`vw-rd-list min-w-0 min-h-0 py-0 gap-0`,children:[",
+  "replace": "LX&&(0,V.jsx)(`button`,{type:`button`,className:`vw-rd-scrim`,\"aria-label\":n(`Close list`,`ปิดรายการ`),onClick:()=>setLX(!1)}),(0,V.jsxs)(O0,{className:cv(`vw-rd-list min-w-0 min-h-0 py-0 gap-0`,LX&&`open`),onKeyDown:z=>{z.key===`Escape`&&setLX(!1)},children:[(0,V.jsxs)(`button`,{type:`button`,className:`vw-rd-grab`,\"aria-expanded\":LX,onClick:()=>setLX(z=>!z),children:[(0,V.jsx)(`span`,{className:`vw-rd-grab-bar`,\"aria-hidden\":!0}),(0,V.jsx)(`span`,{className:`vw-rd-grab-t`,children:LX?n(`Hide list`,`ซ่อนรายการ`):n(`${s.eventsRanked.filter(INR).length} disruptions · ${e.suppliers.length} suppliers`,`เหตุขัดข้อง ${s.eventsRanked.filter(INR).length} · ซัพพลายเออร์ ${e.suppliers.length}`)}),(0,V.jsx)(`span`,{className:`vw-rd-grab-c`,\"aria-hidden\":!0})]}),",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "(0,V.jsx)(wv,{value:d,onChange:f,items:[[`events`,t(`map_events`)],[`suppliers`,t(`map_suppliers`)]]})",
+  "replace": "(0,V.jsx)(wv,{value:d,onChange:z=>{f(z);setLX(!0)},items:[[`events`,t(`map_events`)],[`suppliers`,t(`map_suppliers`)]]})",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "OY=i&&window.innerWidth>=1024?100:0",
+  "replace": "OY=i&&window.innerWidth>=1024?100:i&&window.innerWidth<641?-M*.2:0",
+  "count": 3
  }
 ]

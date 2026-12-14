@@ -1048,3 +1048,39 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
 }
 @keyframes vwSheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.vw-rd-detail{animation:none!important}}
+
+/* ===== Risk map on phones v2 (14 Dec): map fills the screen, the list lives in a pull-up sheet ===== */
+.vw-rd-grab,.vw-rd-scrim{display:none}
+@media (max-width:640px){
+ #main:has(.vw-radar){overflow:hidden!important}
+ .vw-radar{height:100%!important;min-height:0;overflow:hidden;padding:10px 10px calc(96px + env(safe-area-inset-bottom))!important}
+ .vw-gb{flex:1 1 0;height:auto!important;min-height:0!important;max-height:none!important}
+ .vw-radar:has(.vw-rd-detail){padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ /* the sheet */
+ .vw-rd-list{position:fixed!important;left:0;right:0;bottom:0;z-index:40;height:auto!important;max-height:calc(84px + env(safe-area-inset-bottom));overflow:hidden!important;border-radius:20px 20px 0 0!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom)!important;background:var(--card)!important;box-shadow:0 -8px 30px -10px rgba(0,0,0,.3)!important;transition:max-height .28s cubic-bezier(.2,.8,.2,1);display:flex!important;flex-direction:column}
+ .vw-rd-list.open{max-height:min(74svh,620px)}
+ .vw-rd-list > .border-b{border-bottom:0!important;padding-top:0!important}
+ .vw-rd-list.open > .border-b{border-bottom:1px solid var(--rd-glass-b)!important}
+ .vw-rd-list [data-slot=card-content]{overflow-y:auto!important;flex:1 1 auto!important;min-height:0!important;overscroll-behavior:contain}
+ .vw-rd-list:not(.open) > :not(.vw-rd-grab):not(.border-b){visibility:hidden}
+ .vw-rd-grab{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%;min-height:36px;padding:14px 16px 4px;background:none;border:0;cursor:pointer;color:var(--rd-mut);font-size:12.5px;font-weight:500}
+ .vw-rd-grab-bar{position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:var(--border)}
+ .vw-rd-grab-c{width:8px;height:8px;border-left:1.6px solid currentColor;border-top:1.6px solid currentColor;transform:translateY(2px) rotate(45deg);transition:transform .2s}
+ .vw-rd-list.open .vw-rd-grab-c{transform:translateY(-2px) rotate(225deg)}
+ .vw-rd-grab:focus-visible{outline:2px solid var(--ring);outline-offset:-4px;border-radius:14px}
+ .vw-rd-scrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.32);border:0;padding:0;animation:vwFade .2s ease-out}
+ /* the details sheet sits above the list bar */
+ .vw-rd-detail{z-index:46!important}
+}
+@keyframes vwFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vw-rd-list{transition:none!important}.vw-rd-scrim{animation:none}}
+@media (max-width:640px){
+ /* compact header block so the map gets the room */
+ .vw-rd-title{padding:10px 14px 2px!important}
+ .vw-rd-title h1{font-size:17px}
+ .vw-rd-title p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+ .vw-rd-period{display:flex!important;align-items:center;gap:8px;padding:6px 10px 10px 14px!important}
+ .vw-rd-plabel{flex:none;font-size:11.5px;margin:0!important}
+ .vw-rd-period{flex-wrap:wrap;row-gap:6px}
+ .vw-rd-pchips{flex:1 1 265px;min-width:0}
+}
