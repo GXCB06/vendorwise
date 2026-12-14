@@ -1084,3 +1084,7 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  .vw-rd-period{flex-wrap:wrap;row-gap:6px}
  .vw-rd-pchips{flex:1 1 265px;min-width:0}
 }
+
+/* fix 14 Dec: the hovered box's tooltip sits above every other box, including those in later columns */
+.vw-ia-fxcol:has(.vw-ia-fn.cur),.vw-ia-fxcol:has(.vw-ia-fn:hover),.vw-ia-fxcol:has(.vw-ia-fn:focus-visible){z-index:4}
+.vw-ia-fn.cur,.vw-ia-fn:hover{z-index:5}
