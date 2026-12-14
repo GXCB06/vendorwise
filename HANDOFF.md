@@ -152,6 +152,18 @@ All of these only apply at 640 px wide or less.
   - Taps still work as before.
   - Code: one listener set, installed once from the top bar (`window.__vwDrag`). It only runs at 640 px wide or less.
 
+## Laptops with the sidebar open (14 Dec 2026)
+
+**Why things broke:** the original layout switches by screen width (Tailwind `lg:` / `xl:` / `2xl:`). With the 256 px sidebar open, a 1280 px laptop only has about 1024 px for the page, so it was getting the wide layout in a narrow space.
+
+**The fix:** the page wrapper (`#main > div`) is now a size container on screens 641 px and wider. A few layouts now follow the page's own width:
+- **Supplier intelligence table:** below about 1180 px of page width it uses the narrower set of columns the original already had (status under the risk level, and the business-impact and last-updated columns hidden). Below 860 px the thumbnail is hidden and supplier names wrap. The "Next step" column is no longer cut off.
+- **Team › Members:** the role picker and the e-mail lines wrap, so Status and Joined stay visible.
+- **Invite suppliers:** the "Your invite code" and "Join requests" columns stack below 1000 px, with the code first, as on phones.
+- **Overview › Needs your attention:** the badge, time and button drop under the text below 900 px instead of cutting it.
+
+Checked at 1024, 1152, 1280 and 1366 px with the sidebar open, in English and Thai. The container is not used on phones, because older iPhone Safari would pin fixed bars to it.
+
 ## How to rebuild after a change
 
 ```

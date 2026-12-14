@@ -1374,6 +1374,47 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  .vw-rd-map > svg{touch-action:none}
 }
 
+/* ===== Laptops with the sidebar open (14 Dec): layouts follow the page width, not the screen width ===== */
+/* the page wrapper is a size container on tablets and up; never on phones (older iPhones would pin fixed bars to it) */
+@media (min-width:641px){#main > div:not(:has(.vw-radar)){container:vwpage / inline-size}}
+@media (max-width:640px){#main > div:has(.vw-ia){container-type:normal}}
+/* supplier intelligence table: use the narrow-screen columns when the page is narrow */
+@container vwpage (max-width:1180px){
+ #main table th.xl\:table-cell,#main table td.xl\:table-cell{display:none}
+ #main table .xl\:hidden{display:block}
+}
+@container vwpage (max-width:1400px){
+ #main table th.\32xl\:table-cell,#main table td.\32xl\:table-cell{display:none}
+}
+@container vwpage (max-width:860px){
+ #main table:has(th.xl\:table-cell) td .lg\:block{display:none}
+ #main table:has(th.xl\:table-cell) td:first-child{white-space:normal}
+}
+/* team members: the role picker wraps instead of pushing the table wider */
+@container vwpage (max-width:1000px){
+ #main table:has(td.min-w-48) td{white-space:normal}
+ #main table:has(td.min-w-48) td:first-child *{white-space:normal;overflow-wrap:anywhere}
+ #main td.min-w-48{min-width:0;width:34%}
+ #main td.min-w-48 [data-slot=select-trigger]{width:100%;height:auto;min-height:36px;white-space:normal;text-align:left}
+ #main td.min-w-48 [data-slot=select-value]{white-space:normal}
+ #main td.min-w-48 [data-slot=select-value] *{white-space:normal}
+}
+/* invite suppliers: the two columns stack before they get squeezed */
+@container vwpage (max-width:1000px){
+ #main .grid[class*="lg:grid-cols-[minmax(0,1fr)_420px]"]{grid-template-columns:minmax(0,1fr)}
+ #main .grid[class*="lg:grid-cols-[minmax(0,1fr)_420px]"] > .lg\:order-1{order:2}
+ #main .grid[class*="lg:grid-cols-[minmax(0,1fr)_420px]"] > .lg\:order-2{order:1;position:static}
+}
+/* overview › needs your attention: badge, time and button drop under the text instead of cutting it */
+@container vwpage (max-width:900px){
+ .vw-att-row{flex-wrap:wrap;row-gap:8px}
+ .vw-att-row > div{flex:1 1 calc(100% - 48px)}
+ .vw-att-row > [data-slot=badge]{margin-left:48px}
+ .vw-att-row > .vw-time{width:auto}
+ .vw-att-btn{margin-left:auto}
+ .vw-att-title{white-space:normal}
+}
+
 </style>
 </head>
 <body>
