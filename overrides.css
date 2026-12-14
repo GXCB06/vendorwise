@@ -1028,3 +1028,23 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  [data-slot=dialog-content] li > .flex.justify-between:has(> [data-slot=badge]) > span:first-child{flex:1 1 100%}
 }
 @media (max-width:640px){[data-slot=dialog-content] .h-44.-ml-3{padding-right:14px}}
+
+/* ===== Risk map on phones (14 Dec): one header block, map, then a full list; details open as a bottom sheet ===== */
+@media (max-width:640px){
+ .vw-radar{gap:10px;padding:10px 10px 16px}
+ .vw-rd-title{border-radius:16px 16px 0 0!important;border-bottom:0!important;padding:12px 14px 4px!important;box-shadow:none!important}
+ .vw-rd-title h1{font-size:18px}
+ .vw-rd-title p{font-size:12.5px;line-height:1.45}
+ .vw-rd-period{margin-top:-10px;border-radius:0 0 16px 16px!important;border-top:0!important;padding:4px 14px 12px!important;box-shadow:0 6px 20px -12px rgba(0,0,0,.25)!important}
+ .vw-gb{height:52svh;min-height:320px;max-height:520px;scroll-margin-top:8px}
+ /* list: no scroll box inside the page, every item visible */
+ .vw-rd-list{height:auto!important;overflow:visible}
+ .vw-rd-list [data-slot=card-content]{overflow:visible!important;flex:none}
+ .vw-rd-list li button{padding-top:12px;padding-bottom:12px}
+ /* selected event or supplier: bottom sheet that stays on screen */
+ .vw-rd-detail{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:min(46svh,380px)!important;overflow-y:auto;z-index:45!important;border-radius:18px!important;padding:22px 16px 16px!important;box-shadow:0 -6px 30px -6px rgba(0,0,0,.28),0 0 0 1px var(--rd-glass-b)!important;animation:vwSheet .22s ease-out!important}
+ .vw-rd-detail::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:9px;background:var(--border)}
+ .vw-radar:has(.vw-rd-detail){padding-bottom:min(46svh,380px)}
+}
+@keyframes vwSheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vw-rd-detail{animation:none!important}}

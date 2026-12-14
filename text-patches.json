@@ -214,5 +214,17 @@
   "find": "(0,V.jsx)(LZ,{dataKey:`label`,ticks:D,interval:0,",
   "replace": "(0,V.jsx)(LZ,{dataKey:`label`,ticks:window.innerWidth<640?D.filter((z,k)=>z===C||k===D.length-1||k===D.length-3||k<D.length-6&&k%3===0):D,interval:0,",
   "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "onClick:()=>u({kind:`event`,id:e.id})",
+  "replace": "onClick:()=>{u({kind:`event`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
+  "count": 1
+ },
+ {
+  "menu": "Risk map",
+  "find": "onClick:()=>u({kind:`supplier`,id:e.id})",
+  "replace": "onClick:()=>{u({kind:`supplier`,id:e.id});(()=>{if(window.innerWidth<1024){let g0=document.querySelector(`.vw-gb`);g0&&g0.getBoundingClientRect().top<56&&g0.scrollIntoView({behavior:`smooth`,block:`start`})}})()}",
+  "count": 1
  }
 ]

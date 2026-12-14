@@ -98,6 +98,17 @@ Checked every page and tab, plus the dialogs (plan decision, supplier profile, n
   - The three key figures fit on one line each.
   - Delivery status badges sit under each delivery.
 
+## Risk map on phones (14 Dec 2026)
+
+- **One header block:** the title and the "Events from" chips are joined into one block, so the map starts higher.
+- **Map size:** the map is 52% of the screen height (320–520 px), so there is always room above and below it to scroll the page.
+- **Full list:** the Disruptions / Suppliers list shows every item, with no scroll box inside the page.
+- **Bottom sheet:**
+  - Tapping a pin or a list item opens its details as a sheet pinned to the bottom of the screen, with a drag-handle look, instead of a card that covered half the map.
+  - The sheet stays visible while you scroll, and the page leaves room under the list for it.
+- **Auto-scroll to the map:** tapping an item in the list scrolls the map back into view (code: the list `onClick` in `yb`), so you see the map move to that point.
+- **Wider screens:** tablets and desktop are unchanged.
+
 ## How to rebuild after a change
 
 ```
