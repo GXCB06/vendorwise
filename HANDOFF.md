@@ -128,11 +128,16 @@ All of these only apply at 640 px wide or less.
 
 ## Phone pickers (14 Dec 2026)
 
-- **Impact assessment, picking a disruption:** the drop-down is replaced on phones by a swipeable row of cards. It is the same list as the desktop sidebar.
-  - Each card shows the severity bar, the title (2 lines), the place, the time and the score. The selected card is black.
-  - Picking a card scrolls it into view (`useEffect` on `f` in `p$`).
-  - Tablets keep the drop-down.
-- **Tabs on phones (Overview, Action center, Team, Reports, Risk monitoring):** tabs sit in a grid with two per row, so every tab is visible and nothing scrolls sideways. When there is an odd number of tabs, the last one spans the full width.
+- **Overview, sections:** on phones the 4 tabs are replaced by one full-width button that shows the current section with its icon and count (for example "Today 6 ▾").
+  - Tapping it opens a bottom sheet listing Today / Materials & impact / Plan progress / Activity. Picking one switches and closes the sheet.
+  - Code: the component `window.__vwSW`, added next to the Overview tabs. The CSS is `.vw-sw*`.
+- **Impact assessment, picking a disruption:** on phones one full-width card shows the current disruption, with "1 / 8", the title, the place, the time, the score and a severity bar.
+  - ‹ › buttons step to the previous or next disruption.
+  - Tapping the card opens a bottom sheet with all disruptions, sorted by score.
+  - Code: the component `window.__vwIAS` in `p$`. The CSS is `.vw-ias*`, and the sheet reuses `.vw-sw-sheet`.
+- **Shared pieces:** both sheets close with the dimmed backdrop or Esc. They use the same look as the Risk map sheet.
+- **Other tabs:** the remaining tabs on phones (Action center, Team, Reports, Risk monitoring) sit two per row.
+- **Tablets and desktop:** unchanged.
 
 ## How to rebuild after a change
 
