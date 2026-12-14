@@ -112,6 +112,20 @@ Checked every page and tab, plus the dialogs (plan decision, supplier profile, n
   - The CSS is under "Risk map on phones v2" in `overrides.css`.
   - The handle and scrim are hidden on screens wider than 640 px, so tablet and desktop are unchanged.
 
+## Impact assessment on phones (14 Dec 2026)
+
+All of these only apply at 640 px wide or less.
+
+- **Compact summary card:** "5 days material gap" becomes a small chip at the top of the dark card, and the score ring and text are slightly smaller.
+- **Pinned response-plan button:** "Go to response plan" is fixed to the bottom of the screen, so it is always one tap away.
+- **Jump bar:** a bar with What happened · Impact · Risk score · ISO steps sits under the summary card and sticks to the top while scrolling.
+  - Tapping a chip scrolls to that section and opens it if it was folded.
+  - Code: the `nav.vw-ia-jump` added in `p$`, hidden on wider screens.
+- **Shorter "How it reaches us":**
+  - Only the boxes on the shortage path (red) show their reason.
+  - Other material boxes show the name and status; tapping one opens its reason (chevron).
+  - Supplier boxes show a › and open the supplier profile, as before.
+
 ## How to rebuild after a change
 
 ```

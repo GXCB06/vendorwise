@@ -1088,3 +1088,36 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
 /* fix 14 Dec: the hovered box's tooltip sits above every other box, including those in later columns */
 .vw-ia-fxcol:has(.vw-ia-fn.cur),.vw-ia-fxcol:has(.vw-ia-fn:hover),.vw-ia-fxcol:has(.vw-ia-fn:focus-visible){z-index:4}
 .vw-ia-fn.cur,.vw-ia-fn:hover{z-index:5}
+
+/* ===== Impact on phones (proposal) ===== */
+.vw-ia-jump{display:none}
+@media (max-width:640px){
+ /* A · compact summary card */
+ .vw-ia-head{padding:16px!important;gap:12px!important}
+ .vw-ia-ring{width:52px!important;height:52px!important}
+ .vw-ia-ring b{font-size:17px!important}
+ .vw-ia-head h2{font-size:18px!important}
+ .vw-ia-bl{font-size:16px!important;line-height:1.4!important;margin:10px 0 0!important}
+ .vw-ia-actions{gap:8px!important;margin-top:12px!important}
+ .vw-ia-big{order:-1;padding:6px 12px!important;border-radius:12px!important;gap:6px!important}
+ .vw-ia-big b{font-size:20px!important}
+ /* D · response-plan button stays at the bottom of the screen */
+ .vw-ia-actions > [data-slot=button]{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;height:46px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12)}
+ .vw-ia-main{padding-bottom:76px}
+ /* C · jump bar */
+ .vw-ia-jump{display:flex;gap:6px;position:sticky;top:0;z-index:20;margin:0 -16px 6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;background:color-mix(in oklab,var(--background) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+ .vw-ia-jump::-webkit-scrollbar{display:none}
+ .vw-ia-jump button{flex:none;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;color:var(--foreground)}
+ .vw-ia-sec{scroll-margin-top:58px}
+ /* B · how it reaches us: only the shortage path is open; tap another box to read why */
+ .vw-ia-fn:not(.hot):not(.cur):not(.us):not(:focus) .vw-ia-fn-tip{display:none}
+ .vw-ia-fn:not(.hot):not(.us){padding:9px 12px}
+ .vw-ia-fn:not(.hot):not(.us)::after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border-right:1.6px solid var(--muted-foreground);border-bottom:1.6px solid var(--muted-foreground);transform:rotate(45deg);transition:transform .2s}
+ .vw-ia-fn:is(.cur,:focus):not(.hot):not(.us)::after{transform:rotate(225deg);top:19px}
+ .vw-ia-fx .vw-ia-fn{cursor:pointer}
+}
+@media (max-width:640px){
+ .vw-ia-head .vw-ia-actions > button[data-slot=button]:last-child{background:var(--foreground)!important;color:var(--background)!important;border:0}
+ .vw-ia-fn.vw-ia-link:not(.hot):not(.us)::after{transform:rotate(-45deg);top:17px}
+ .vw-ia-fn.vw-ia-link.cur:not(.hot):not(.us)::after{transform:rotate(-45deg);top:17px}
+}
