@@ -1251,3 +1251,36 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
 .bg-white > .vw-logo{color:#0a0a0a}
 .mk-mark .vw-logo{color:#fafafa}
 .group[data-collapsible=icon] .vw-logo{height:19px!important}
+
+/* ---- KPI cards: same rhythm when a label wraps (16 Dec) ----
+   On 2-column layouts "Suppliers needing attention" wraps to two lines, which
+   pushed its number, bar row and footnote out of line with the card beside it.
+   Subgrid makes the four internal rows share tracks with the card next to it;
+   the min-height fallback does the same on browsers without subgrid. */
+@media (max-width:1100px){.vw-k-label{min-height:2.7em}}
+@supports (grid-template-rows:subgrid){
+  .vw-k{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start;justify-items:start}
+  .vw-k > .vw-k-label{align-self:start}
+  .vw-k > .vw-k-foot{align-self:end;margin-top:0}
+}
+@supports not (grid-template-rows:subgrid){
+  @media (max-width:1100px){
+    .vw-k-label{min-height:2.7em}
+    .vw-k-valrow{min-height:42px}
+  }
+  @media (max-width:420px){.vw-k-valrow{min-height:34px}}
+}
+@media (max-width:420px){.vw-viz-1{gap:2px}.vw-viz-3 i{flex:0 0 16px;height:16px}}
+
+/* Same treatment for the other two-up number cards, so a wrapped label never
+   pushes its number out of line with the card beside it.
+   Reports › four figures, and Impact › "What this could mean for us". */
+@supports (grid-template-rows:subgrid){
+  #main .grid.grid-cols-2.xl\:grid-cols-4 > .bg-card{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
+  .vw-ia-bk-it{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
+}
+@supports not (grid-template-rows:subgrid){
+  @media (max-width:1279px){#main .grid.grid-cols-2.xl\:grid-cols-4 > .bg-card > .text-muted-foreground:first-child{min-height:2.5rem}}
+  @media (max-width:900px){.vw-ia-bk-l{min-height:2.4em}}
+}
+@media (max-width:1279px){#main .grid.grid-cols-2.xl\:grid-cols-4 > .bg-card > .text-muted-foreground:first-child{min-height:2.5rem}}

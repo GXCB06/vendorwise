@@ -180,3 +180,12 @@ python3 build.py
 ```
 
 The build stops if a `find` text no longer matches the original, so nothing is changed by accident.
+
+## Number cards line up on phones (16 Dec)
+
+On two-column layouts a label that wrapped to two lines ("Suppliers needing attention", "Supplier response rate", "Production interruption") pushed its number, bar row and footnote below the card next to it, so the eye had nothing to read across. Fixed with CSS only; no text, feature or component changed.
+
+- **Overview › the four Today cards, Reports › the four figures, Impact › "What this could mean for us":** each card is now a subgrid, so label, number, bar row and footnote share row tracks with the card beside it and always sit on the same line.
+- Browsers without subgrid (iOS 15 and older) get the same result from a `min-height` on the label.
+- **Overview and Reports** also reserve two label lines below 1100 px / 1280 px, so all four cards in the 2×2 read as one block. The four-across desktop layout is unchanged.
+- Checked at 320, 360, 390, 414, 640, 768, 1024, 1280 and 1440 px, in English and Thai, light and dark. No overflow and no page errors.
