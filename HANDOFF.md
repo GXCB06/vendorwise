@@ -164,6 +164,15 @@ All of these only apply at 640 px wide or less.
 
 Checked at 1024, 1152, 1280 and 1366 px with the sidebar open, in English and Thai. The container is not used on phones, because older iPhone Safari would pin fixed bars to it.
 
+## New logo (16 Dec)
+
+The V mark from the team's logo sheet replaces the old network-arrow image everywhere the app shows the brand: the sidebar (open and collapsed), the phone header, the sign-in page and the website pages.
+
+- It is one SVG drawn in the page, so it stays sharp at any size and follows the theme: black-to-grey on light screens, white-to-grey on dark ones, white on the black tiles.
+- Browser tab icon: the app icon (black rounded square). iPhone "Add to Home Screen" uses `apple-touch-icon.png`.
+- Link preview: sharing the site link in LINE, Messenger or Slack shows `og.png` (1200 × 630) with the name and tagline.
+- Source files: `brand/icon.svg`, `brand/icon-512.png`. The editable logo and its variants are in Figma, Overview page, section "Logo · Vendorwise".
+
 ## How to rebuild after a change
 
 ```

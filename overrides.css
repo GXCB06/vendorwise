@@ -1244,3 +1244,10 @@ button.vw-ia-stagepill:focus-visible{outline:2px solid #fafafa;outline-offset:2p
  .vw-att-btn{margin-left:auto}
  .vw-att-title{white-space:normal}
 }
+
+/* ===== New logo (16 Dec): one SVG mark, coloured by where it sits ===== */
+.vw-logo{color:var(--foreground)}
+.bg-primary > .vw-logo{color:var(--primary-foreground)}
+.bg-white > .vw-logo{color:#0a0a0a}
+.mk-mark .vw-logo{color:#fafafa}
+.group[data-collapsible=icon] .vw-logo{height:19px!important}
